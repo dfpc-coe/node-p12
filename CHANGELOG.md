@@ -12,6 +12,11 @@
 
 ### Pending Fixed
 
+### v1.1.0 - 2026-12-01
+
+- :rocket: Migrate to oxlint (type-aware) and build with TypeScript 7
+- :arrow_up: Update GitHub Actions to latest major versions
+
 ### v1.0.5 - 2026-04-08
 
 - :bug: Fix Docs Generation

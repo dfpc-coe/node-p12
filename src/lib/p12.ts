@@ -27,7 +27,7 @@ function normalizeP12Input(p12input: P12Input): string {
     let binary = '';
 
     for (const byte of bytes) {
-        binary += String.fromCharCode(byte);
+        binary += String.fromCodePoint(byte);
     }
 
     return binary;
@@ -44,7 +44,7 @@ function getKeyFromP12(p12: forge.pkcs12.Pkcs12Pfx): string {
     }
 
     let pemKey = forge.pki.privateKeyToPem(pkcs8Key.key);
-    pemKey = pemKey.replace(/\r\n/g, '');
+    pemKey = pemKey.replaceAll('\r\n', '');
 
     return pemKey;
 }
@@ -58,7 +58,7 @@ function getCertificateFromP12(p12: forge.pkcs12.Pkcs12Pfx): { pemCertificate: s
     }
 
     let pemCertificate = forge.pki.certificateToPem(certificate.cert);
-    pemCertificate = pemCertificate.replace(/\r\n/g, '');
+    pemCertificate = pemCertificate.replaceAll('\r\n', '');
     const commonName = certificate.cert.subject.attributes.find((attribute) => {
         return attribute.shortName === 'CN' || attribute.name === 'commonName';
     })?.value;
